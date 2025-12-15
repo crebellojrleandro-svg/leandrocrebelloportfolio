@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leandro F. Crebello Jr. - IT Professional & Educator</title>
+    <style>
+        :root {
+            --primary-color: #2196F3;
+            --secondary-color: #1976D2;
+            --accent-color: #FFC107;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f5f7fa;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.95em;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section h2 {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-text h3 {
+            color: var(--primary-color);
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-box {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .skill-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .skill-box ul {
+            list-style-position: inside;
+            color: var(--text-light);
+            font-size: 0.95em;
+        }
+
+        .skill-box li {
+            margin-bottom: 8px;
+        }
+
+        .experience-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .experience-item h4 {
+            color: var(--primary-color);
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .job-date {
+            color: var(--text-light);
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .job-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .cert-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cert-card:hover img {
+            transform: scale(1.02);
+        }
+
+        .cert-overlay {
+            padding: 15px;
+            background: var(--light-bg);
+        }
+
+        .cert-overlay p {
+            font-size: 0.85em;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .education-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .education-item h4 {
+            color: var(--primary-color);
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .education-year {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .education-description {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90vh;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: zoomIn 0.3s;
+        }
+
+        @keyframes zoomIn {
+            from { transform: translate(-50%, -50%) scale(0.8); }
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        .training-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .training-item {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .training-item strong {
+            color: var(--primary-color);
+        }
+
+        .training-item span {
+            color: var(--text-light);
+            font-size: 0.9em;
+            display: block;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                gap: 15px;
+                padding: 10px 20px;
+            }
+
+            section h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>LEANDRO F. CREBELLO JR.</h1>
+        <p>Multi-skilled IT Administrator & Educator</p>
+        <p style="font-size: 0.95em; opacity: 0.9; margin-bottom: 15px;">Information Communication Technology Professional | Network Infrastructure | ICT Solutions</p>            <div class="contact-info">
+            <span>📧 crebellojrleandro@gmail.com</span>
+            <span>📧 dodoytech12@gmail.com</span>
+            <span>📱 +63 950-8205224</span>
+            <span>📍 Catbalogan City, Samar</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#training">Training</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Professional Summary</h3>
+                    <p>Multi-skilled IT Administrator and IT educator with a strong trajectory in Information Communication Technology. Passionate about network infrastructure, ICT solutions, and empowering others through technology education.</p>
+                    <p>With extensive experience in IT administration, technical support, system servicing, and education, I bring a comprehensive skill set spanning from hardware troubleshooting to web design and video production.</p>
+                    <h3 style="margin-top: 20px;">Key Highlights</h3>
+                    <ul style="list-style-position: inside; color: var(--text-light); line-height: 2;">
+                        <li>✓ 15+ years in IT and education sector</li>
+                        <li>✓ TESDA National Certificate II holder</li>
+                        <li>✓ Former IT Instructor at St. Mary's College</li>
+                        <li>✓ Current IT Administrator at AGPC Food Ventures</li>
+                        <li>✓ Specialized in network engineering and CCTV systems</li>
+                        <li>✓ Expert in video production and content creation</li>
+                    </ul>
+                </div>
+                <div class="about-text">
+                    <h3>Core Competencies</h3>
+                    <ul style="list-style-position: inside; color: var(--text-light); line-height: 2; font-size: 0.95em;">
+                        <li><strong>Networking:</strong> LAN, WLAN, IP Config, Network Setup</li>
+                        <li><strong>Hardware:</strong> Troubleshooting, Repair, Installation</li>
+                        <li><strong>Systems:</strong> Windows, Linux, Android OS Installation</li>
+                        <li><strong>Surveillance:</strong> CCTV Installation (IP, Analog, PTZ)</li>
+                        <li><strong>Database:</strong> Database Management Systems</li>
+                        <li><strong>Security:</strong> Biometrics Configuration, PCOS Support</li>
+                        <li><strong>Web Design:</strong> WordPress, Joomla, Wix, SEO</li>
+                        <li><strong>Creative:</strong> Adobe Suite, Video/Image Editing</li>
+                        <li><strong>Programming:</strong> Object-Oriented Programming, Arduino</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Expert Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h4>🖥️ Network & Infrastructure</h4>
+                    <ul>
+                        <li>Network Engineer CCNA I</li>
+                        <li>LAN & WLAN Setup</li>
+                        <li>IP Configuration</li>
+                        <li>Network Troubleshooting</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h4>🛠️ Hardware & Systems</h4>
+                    <ul>
+                        <li>Computer System Servicing</li>
+                        <li>Hardware Troubleshooting</li>
+                        <li>OS Installation (Windows, Linux, Android)</li>
+                        <li>Database Management</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h4>📹 Surveillance & Security</h4>
+                    <ul>
+                        <li>CCTV Installation (IP, Analog, PTZ)</li>
+                        <li>Biometrics Configuration</li>
+                        <li>PCOS & VMC Support</li>
+                        <li>Security System Management</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h4>🎨 Web & Design</h4>
+                    <ul>
+                        <li>Web Page Design</li>
+                        <li>WordPress, Joomla, Wix Admin</li>
+                        <li>UI/UX Design (Figma)</li>
+                        <li>SEO Optimization</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h4>🎬 Creative Media</h4>
+                    <ul>
+                        <li>Video Production & Editing</li>
+                        <li>Adobe Photoshop & InDesign</li>
+                        <li>After Effects & Premiere</li>
+                        <li>Image Editing & Podcast Production</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h4>💻 Programming</h4>
+                    <ul>
+                        <li>Object-Oriented Programming</li>
+                        <li>Arduino Robotics</li>
+                        <li>Microsoft Office Suite</li>
+                        <li>Google Workspace Tools</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Work Experience</h2>
+            
+            <div class="experience-item">
+                <h4>IT Administrator</h4>
+                <div class="job-title">AGPC Food Ventures Corporation</div>
+                <div class="job-date">2023 – Present</div>
+                <div class="job-description">
+                    Managing IT infrastructure, technical support, system administration, and IT solutions for the food service organization. Overseeing network maintenance, hardware management, and technology initiatives.
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <h4>IT Administrator / BSCS & ICT Instructor / TESDA CSS Trainer</h4>
+                <div class="job-title">St. Mary's College of Catbalogan</div>
+                <div class="job-date">October 2015 – September 2022</div>
+                <div class="job-description">
+                    • Served students, faculty, and admin staff in implementing and supporting IT-related projects and initiatives, including online education systems<br>
+                    • Instructor for BS Computer Science and ICT courses following CHED and TESDA curriculum requirements<br>
+                    • Managed technical learners from various course majors in ICT education programs<br>
+                    • Coordinated technology infrastructure and learning management systems
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <h4>Senior Head Technician</h4>
+                <div class="job-title">G.Force Enterprises, Catbalogan City</div>
+                <div class="job-date">May 2011 – May 2015</div>
+                <div class="job-description">
+                    • Provided comprehensive technical solutions for software troubleshooting, installation, and support<br>
+                    • Hardware diagnosis, repair, and maintenance services<br>
+                    • Customer technical support and system optimization
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <h4>Sole Proprietor – KKTech Productions</h4>
+                <div class="job-title">Videography & Production Services</div>
+                <div class="job-date">November 2018 – Present</div>
+                <div class="job-description">
+                    Small-scale production house specializing in videography, image, and video production for businesses and events. Comprehensive creative services including editing, effects, and post-production.
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <h4>Sole Proprietor – PC to Go Computer Services</h4>
+                <div class="job-title">Computer Hardware & Services</div>
+                <div class="job-date">January 2016 – Present</div>
+                <div class="job-description">
+                    Computer services business serving PC enthusiasts and end-users. Hardware sales, installation, troubleshooting, and technical support services.
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            
+            <div class="education-item">
+                <h4>Diploma in Teaching</h4>
+                <div class="education-year">October 2014</div>
+                <div class="education-description">
+                    <strong>Samar State University</strong><br>
+                    Program includes introduction to teaching methodologies and preparatory coursework to receive a teaching license. Equipped to impart knowledge to students in schools and universities.
+                </div>
+            </div>
+
+            <div class="education-item">
+                <h4>BS in Information Management</h4>
+                <div class="education-year">March 2010</div>
+                <div class="education-description">
+                    <strong>Samar State University</strong><br>
+                    Comprehensive program introducing information management services and technologies, coupled with strong liberal arts and sciences foundation.
+                </div>
+            </div>
+
+            <div class="education-item">
+                <h4>Secondary Education</h4>
+                <div class="education-year">March 2016</div>
+                <div class="education-description">
+                    <strong>Samar State University</strong><br>
+                    Advanced studies in education and teaching methodologies.
+                </div>
+            </div>
+        </section>
+
+        <section id="training">
+            <h2>Training, Seminars & Workshops</h2>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">Professional Certifications</h3>
+                <div class="training-list">
+                    <div class="training-item">
+                        <strong>National Certificate II - Computer System Servicing (TESDA)</strong>
+                        <span>2017 - 2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">Technical Training</h3>
+                <div class="training-list">
+                    <div class="training-item">
+                        <strong>Computer System Troubleshooting - Hardware & Software</strong>
+                        <span>DICT Webinar, June 18-19, 2020</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Cybersecurity Networks</strong>
+                        <span>DICT Webinar, June 10, 2020</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Comprehensive Microsoft Excel</strong>
+                        <span>DICT Webinar, June 25-30, 2020</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Gear Up - Workshop in Networking</strong>
+                        <span>Samar State University, November 25, 2022</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Dahua Technology Philippines - AI Full Color Technology</strong>
+                        <span>Tacloban City, November 25, 2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">Education & Teaching</h3>
+                <div class="training-list">
+                    <div class="training-item">
+                        <strong>Teaching Enhancement Program (Empowerment Technology)</strong>
+                        <span>DepEd City Division, 2017</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Digital Parenting (Webinar)</strong>
+                        <span>DICT Luzon Cluster 3, June 8, 2020</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>How to Secure Your Online Teaching</strong>
+                        <span>DICT Webinar, June 3, 2020</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>High Impact Presentation Using PowerPoint</strong>
+                        <span>DICT Webinar, May 26-29, 2020</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Blended Learning Using Google Classroom</strong>
+                        <span>DICT Webinar, June 1-3, 2020</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">Design & Creative Training</h3>
+                <div class="training-list">
+                    <div class="training-item">
+                        <strong>App and Website Design Using Figma (UI/UX)</strong>
+                        <span>Samar State University TBI LAMBAT, September 13-17, 2021</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Video Recording and Podcast Production</strong>
+                        <span>Samar State University / CHED, January 2022</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Cinematography Rules and Techniques (Sining ng Pag-Asa)</strong>
+                        <span>City Government of Catbalogan, February 8, 2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">Speaker & Leadership</h3>
+                <div class="training-list">
+                    <div class="training-item">
+                        <strong>How to Conduct a Webinar</strong>
+                        <span>St. Mary's College of Catbalogan, July 25, 2020 (Speaker)</span>
+                    </div>
+                    <div class="training-item">
+                        <strong>Microsoft Application Workshop</strong>
+                        <span>Innovate, Accentuate & Conquer - March 24, 2022</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificates">
+            <h2>Certificates & Achievements</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 30px;">Click any certificate to view in full size</p>
+            <div class="certificates-grid">
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/f820dd06-5442-4d2d-b156-d524fb60827d" alt="Certificate 1">
+                    <div class="cert-overlay">
+                        <p>Certificate of Participation - Gaming Design Webinar</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/51bd1916-1397-4eea-985f-a154a6810d87" alt="Certificate 2">
+                    <div class="cert-overlay">
+                        <p>Google Technical Support Fundamentals Certificate</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/70106d7b-834c-4e1f-af07-deed8890b384" alt="Certificate 3">
+                    <div class="cert-overlay">
+                        <p>Certificate of Participation - Programming 101 Kotlin</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/eb6dd15b-37cd-47e4-8242-2f28e053bee7" alt="Certificate 4">
+                    <div class="cert-overlay">
+                        <p>Data Privacy Protection Certificate - DICT</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/927594c9-6631-4d4d-81c9-4e11e577f592" alt="Certificate 5">
+                    <div class="cert-overlay">
+                        <p>Lean Six Sigma White Belt Certificate</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/e0e706f0-8b74-4a09-8a10-e077bcb310f4" alt="Certificate 6">
+                    <div class="cert-overlay">
+                        <p>Web Development Certificate - ILCDB</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/677abcb0-ccf8-4aef-b66a-d765e40df445" alt="Certificate 7">
+                    <div class="cert-overlay">
+                        <p>Graphic Design Course Certificate - UPO MODEL</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/101d0340-4bd0-4e10-9fae-e03caa8ea44e" alt="Certificate 8">
+                    <div class="cert-overlay">
+                        <p>Blockchain Technology Certificate - Tech Trends</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/112828" alt="Certificate 9">
+                    <div class="cert-overlay">
+                        <p>Professional Development Certificate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Professional Gallery</h2>
+            <div class="certificates-grid">
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/a3d454af-946d-46f0-bbca-ef79d65fbe78" alt="Work Gallery 1">
+                    <div class="cert-overlay">
+                        <p>Professional Activities & Recognition</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/6c33eb74-6bd5-48ee-83ef-bf0791de021c" alt="Work Gallery 2">
+                    <div class="cert-overlay">
+                        <p>Film Arts & Media Speaking</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/ea55ec06-f687-4952-b517-8902e5e8a319" alt="Work Gallery 3">
+                    <div class="cert-overlay">
+                        <p>Restaurant Venue & Professional Events</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/4b17e09a-e189-443e-b564-92a4df106340" alt="Work Gallery 4">
+                    <div class="cert-overlay">
+                        <p>Outdoor Project & Branding Work</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/3ae4b282-f0e5-4dd2-bf20-d658209390c3" alt="Work Gallery 5">
+                    <div class="cert-overlay">
+                        <p>Team & Collaboration Activities</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/cb5d0833-6d1d-4e10-af8e-f460fdbc4a90" alt="Work Gallery 6">
+                    <div class="cert-overlay">
+                        <p>Educational & Training Programs</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/b6b7b381-4d4e-4294-a3b0-21c5497763c9" alt="Work Gallery 7">
+                    <div class="cert-overlay">
+                        <p>Professional Engagement</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/029df964-cd33-4718-9f3d-26a18db4d0b8" alt="Work Gallery 8">
+                    <div class="cert-overlay">
+                        <p>Community & Corporate Events</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/348e8cce-4f00-4878-b911-639dff29811e" alt="Work Gallery 9">
+                    <div class="cert-overlay">
+                        <p>Leadership & Conference Presence</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/d902ff9c-3d0a-49e3-8d5e-27570fef8b0a" alt="Work Gallery 10">
+                    <div class="cert-overlay">
+                        <p>Team Building & Corporate Culture</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/49db92f4-d141-4131-a12b-4a7e37be5269" alt="Work Gallery 11">
+                    <div class="cert-overlay">
+                        <p>Professional Achievement</p>
+                    </div>
+                </div>
+
+                <div class="cert-card" onclick="openModal(this.querySelector('img').src)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/1eb7ada6-e3e3-4fc8-956a-3f66aebb0bfe" alt="Work Gallery 12">
+                    <div class="cert-overlay">
+                        <p>Training Delivery & Education</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <p style="color: var(--text-light); margin-bottom: 30px; font-size: 1.05em;">Feel free to reach out for collaborations, technical consulting, or any inquiries about my services.</p>
+                <div style="background: var(--light-bg); padding: 30px; border-radius: 8px; margin-bottom: 20px;">
+                    <p style="margin: 10px 0;"><strong>Email:</strong> crebellojrleandro@gmail.com</p>
+                    <p style="margin: 10px 0;"><strong>Secondary Email:</strong> dodoytech12@gmail.com</p>
+                    <p style="margin: 10px 0;"><strong>Phone:</strong> +63 951-8319021</p>
+                    <p style="margin: 10px 0;"><strong>Location:</strong> Brgy. 11, Catbalogan City, Samar, Philippines</p>
+                </div>
+                <p style="color: var(--text-light); font-size: 0.95em;">Available for freelance projects, consulting services, and full-time opportunities.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Leandro F. Crebello Jr. | All Rights Reserved</p>
+        <p>IT Professional | Educator | Content Creator</p>
+        <p>Catbalogan City, Samar | Philippines</p>
+    </footer>
+
+    <!-- Modal for Certificate/Image Viewing -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage" src="">
+    </div>
+
+    <script>
+        function openModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = src;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
